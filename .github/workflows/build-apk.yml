@@ -1,0 +1,29 @@
+
+name: Türkiye Radyo APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Projeyi indir
+        uses: actions/checkout@v4
+
+      - name: Java kurulumu
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android derleme
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug
+
+      - name: APK dosyasını sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: TurkiyeRadyo-APK
+          path: '**/build/outputs/apk/debug/*.apk'
