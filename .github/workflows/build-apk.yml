@@ -28,12 +28,16 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Debug APK derle
-        run: gradle assembleDebug
+      - name: Proje dizinini bul ve Debug APK derle
+        run: |
+          PROJECT_DIR=$(dirname "$(find . -name "settings.gradle*" | head -n 1)")
+          echo "Proje klasörü bulundu: $PROJECT_DIR"
+          cd "$PROJECT_DIR"
+          gradle assembleDebug
 
       - name: APK dosyasını yükle
         uses: actions/upload-artifact@v4
         with:
           name: Turkiye-Radyo-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: "**/app/build/outputs/apk/debug/app-debug.apk"
           retention-days: 30
