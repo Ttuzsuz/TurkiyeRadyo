@@ -3,6 +3,11 @@ name: Türkiye Radyo APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -11,19 +16,26 @@ jobs:
       - name: Projeyi indir
         uses: actions/checkout@v4
 
+      - name: ZIP dosyasını aç
+        run: unzip -q TurkiyeRadyo-kaynak.zip
+
       - name: Java kurulumu
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Android derleme
-        run: |
-          chmod +x ./gradlew
-          ./gradlew assembleDebug
+      - name: Gradle kurulumu
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
-      - name: APK dosyasını sakla
+      - name: APK oluştur
+        working-directory: TurkiyeRadyo
+        run: gradle assembleDebug
+
+      - name: APK dosyasını hazırla
         uses: actions/upload-artifact@v4
         with:
-          name: TurkiyeRadyo-APK
-          path: '**/build/outputs/apk/debug/*.apk'
+          name: Turkiye-Radyo-APK
+          path: TurkiyeRadyo/app/build/outputs/apk/debug/app-debug.apk
